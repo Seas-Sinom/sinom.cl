@@ -1,0 +1,4 @@
+"use strict";
+const dictionary={es:["En construcción.","Estamos afinando los últimos detalles.","Pronto disponible.","Sitio en construcción"],en:["Under construction.","We are fine-tuning the final details.","Coming soon.","Website under construction"]};
+document.getElementById("y").textContent=String(new Date().getFullYear());
+for(const id of ["es","en"])document.getElementById(id).addEventListener("click",()=>{const d=dictionary[id];document.documentElement.lang=id;document.title="SINOM | "+d[0];document.getElementById("heading").textContent=d[0];document.getElementById("message").textContent=d[1];document.getElementById("sub").textContent=d[2];document.querySelector("main").setAttribute("aria-label",d[3]);for(const lang of ["es","en"])document.getElementById(lang).setAttribute("aria-pressed",String(id===lang));});
